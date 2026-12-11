@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MedAid Pharmacy Management</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#f4f7f5;--card:#fff;--ink:#14231f;--mut:#566761;--line:#d6e0dc;--pri:#0f5c4d;--pi:#fff;--tint:#e2f0eb;--warn:#7a4f00;--wb:#fbefd0;--bad:#a8281f;--bb:#fadedb;--ok:#1d6b3a;--ob:#dff1e5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1815;--card:#16231f;--ink:#e7f0ec;--mut:#9ab0a8;--line:#2a3b36;--pri:#3fae8e;--pi:#04211a;--tint:#1c3029;--warn:#f0c063;--wb:#3a2e12;--bad:#ff9d94;--bb:#3d1a17;--ok:#7fd69b;--ob:#173225}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1815;--card:#16231f;--ink:#e7f0ec;--mut:#9ab0a8;--line:#2a3b36;--pri:#3fae8e;--pi:#04211a;--tint:#1c3029;--warn:#f0c063;--wb:#3a2e12;--bad:#ff9d94;--bb:#3d1a17;--ok:#7fd69b;--ob:#173225}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Public Sans',system-ui,sans-serif}
+h1,h2,h3{margin:0 0 10px;line-height:1.25}h2{font-size:17px}h3{font-size:15px;margin-top:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:var(--pri);color:var(--pi)}
+header strong{font-size:17px}.who{font-size:13px;display:flex;gap:10px;align-items:center}
+nav{display:flex;gap:4px;padding:0 20px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line)}
+nav button{border:0;background:none;color:var(--mut);padding:12px 14px;font:inherit;font-weight:600;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--pri);border-color:var(--pri)}
+main{max-width:1040px;margin:0 auto;padding:20px}
+section,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.card{padding:12px;margin:0 0 10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.cols,.cols3{grid-template-columns:1fr}main{padding:14px}header,nav{padding-left:14px;padding-right:14px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.stats span{display:block;color:var(--mut);font-size:13px}.stats b{font-size:24px}.stats .warn{background:var(--wb)}.stats .hl{border:2px solid var(--pri);background:var(--tint)}.stats .hl b{color:var(--pri)}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 10px}label.inl{display:inline-flex;gap:6px;align-items:center;margin-right:14px;font-size:15px}
+input,select,textarea,button{font:inherit;color:inherit}
+input:not([type=radio]),select,textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input.num{width:84px;margin:0;padding:6px;text-align:right}
+button{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;min-height:40px}
+button.pri{background:var(--pri);color:var(--pi);border-color:var(--pri)}button[disabled]{opacity:.45;cursor:not-allowed}
+button.lnk{border:0;background:none;color:inherit;text-decoration:underline;padding:0;min-height:0;font-weight:400}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0}.row small,.card small{display:block;color:var(--mut)}
+.row input,.row select{width:auto;flex:1;min-width:90px;margin:0}
+.list{display:block}.list .row{border-bottom:1px solid var(--line)}ul.list,ul.plain{list-style:none;margin:0;padding:0}ul.list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}ul.plain{margin:6px 0}
+.qty{display:inline-flex;gap:8px;align-items:center}.qty button{min-height:34px;padding:4px 10px}.amt{min-width:80px;text-align:right;font-weight:600}
+.total{display:flex;justify-content:space-between;font-size:20px;padding:12px 0}fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--tint);white-space:nowrap}.chip.warn{background:var(--wb);color:var(--warn)}.chip.bad{background:var(--bb);color:var(--bad)}.chip.ok{background:var(--ob);color:var(--ok)}
+.mut{color:var(--mut)}.small{font-size:12px;color:var(--mut)}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.r{text-align:right}tr.off{opacity:.5}
+.receipt{border:1px dashed var(--mut);border-radius:8px;padding:14px;margin-bottom:14px}.receipt div{display:flex;justify-content:space-between}.receipt small{display:block;color:var(--mut);margin:4px 0 8px}.receipt .sum{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-weight:700}
+.login{display:grid;place-items:center;min-height:80vh}.login section{max-width:400px;width:100%}.login h1{font-size:24px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;z-index:9}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.bad{background:var(--bad);color:#fff}
+footer{text-align:center;padding:10px 20px 24px}#print-area{display:none}@page{margin:10mm}@media print{body>*:not(#print-area){display:none!important}#print-area{display:block!important;color:#000;background:#fff;font-size:12px}#print-area table{font-size:11px}#print-area th,#print-area td{white-space:normal}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head>
+<body><div id="app"></div><div id="toast" role="status"></div><div id="print-area"></div>
+<script>
+const $=s=>document.querySelector(s),KEY='medaid-pm-v1';
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=n=>'₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ld=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const lt=d=>new Date(d).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const seed=()=>({p:[
+{id:1,n:'Biogesic 500mg tablet',c:'Medicine',pr:6,q:300,r:100,a:1},{id:2,n:'Neozep tablet',c:'Medicine',pr:7,q:180,r:60,a:1},
+{id:3,n:'Vitamin C 500mg',c:'Medicine',pr:8,q:240,r:80,a:1},{id:4,n:'Amoxicillin 500mg capsule (Rx)',c:'Medicine',pr:12,q:120,r:50,a:1},
+{id:5,n:'Infant formula 400g',c:'Formula milk',pr:485,q:14,r:6,a:1},{id:6,n:'Adult milk powder 400g',c:'Formula milk',pr:520,q:9,r:5,a:1},
+{id:7,n:'Sanitary napkin pack',c:'Sanitary',pr:38,q:40,r:15,a:1},{id:8,n:'Alcohol 70% 60ml',c:'Sanitary',pr:22,q:12,r:15,a:1},
+{id:9,n:'Liniment 50ml',c:'Topical',pr:95,q:20,r:8,a:1},{id:10,n:'Ointment 20g',c:'Topical',pr:68,q:6,r:8,a:1}],
+s:[],m:[],n:102,v:[{id:101,n:'Aling Nena',c:'09171234567',at:ld(new Date(Date.now()+864e5))+'T09:00',st:'Reserved',i:[{id:5,q:2}]}]});
+let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}D=D||seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const ACC={owner:{p:'owner123',n:'Alyssa (Owner)',r:'owner'},staff:{p:'staff123',n:'Mrs. Rayos (Staff)',r:'staff'},pharmacist:{p:'pharm123',n:'Jherelyn (Pharmacist)',r:'staff'}};
+let U=null,V='dash',cart=[],pay={m:'cash',t:'',r:''},last=null,rd=[],rf={},RD=ld(),q='',rst=false;
+const pid=id=>D.p.find(p=>p.id==id);
+const held=id=>D.v.filter(v=>v.st==='Reserved').reduce((a,v)=>a+v.i.filter(x=>x.id==id).reduce((b,x)=>b+x.q,0),0);
+const av=p=>p.q-held(p.id),low=()=>D.p.filter(p=>p.a&&av(p)<=p.r);
+const late=v=>v.st==='Reserved'&&new Date(v.at)<new Date();
+const tot=()=>cart.reduce((a,x)=>a+x.q*pid(x.id).pr,0);
+const toast=(m,bad)=>{const t=$('#toast');t.textContent=m;t.className='show'+(bad?' bad':'');clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='',3400)};
+const commit=(items,m,tend,ref,T)=>{const s={id:'S'+String(D.n++).padStart(4,'0'),ts:new Date().toISOString(),d:ld(),i:items,t:T,m,tend,r:ref,by:U.n};items.forEach(x=>{const p=pid(x.id);p.q-=x.q;D.m.push({ts:s.ts,id:p.id,ty:'out',q:x.q,ref:s.id,by:U.n})});D.s.push(s);last=s;save()};
+const printArea=(html,narrow)=>{const pa=$('#print-area');pa.innerHTML=html;pa.style.maxWidth=narrow?'80mm':'none';setTimeout(()=>window.print(),50)};
+const dl=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()};
+const csvText=rows=>'\uFEFF'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+const receiptHTML=s=>`<div class=receipt><b>MedAid Pharmacy</b><small>San Pascual Public Market</small><small>Acknowledgment receipt · ${s.id} · ${lt(s.ts)}</small>${s.i.map(x=>`<div><span>${x.q} × ${E(x.n)}</span><span>${P(x.q*x.pr)}</span></div>`).join('')}<div class=sum><span>Total</span><span>${P(s.t)}</span></div><div><span>${s.m==='cash'?'Cash received':'GCash ref '+E(s.r)}</span><span>${P(s.m==='cash'?s.tend:s.t)}</span></div>${s.m==='cash'?`<div><span>Change</span><span>${P(s.tend-s.t)}</span></div>`:''}<small>This is not an official receipt.</small></div>`;
+const tbl=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th>${E(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${E(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+let idle=null;const resetIdle=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(U){U=null;draw();toast('Logged out after 30 minutes of inactivity.',1)}},30*60*1000)};
+const opts=()=>D.p.filter(p=>p.a).map(p=>`<option value=${p.id}>${E(p.n)}</option>`).join('');
+
+const loginV=()=>`<main class=login><section><h1>MedAid Pharmacy Management</h1><p class=mut>Sales, stock, and reservations for the San Pascual counter.</p><form data-f=login><label>Username<input name=u autocomplete=username required></label><label>Password<input name=p type=password autocomplete=current-password required></label><button class=pri>Log in</button></form><p class=small>Demo accounts: owner / owner123, staff / staff123, and pharmacist / pharm123. Privacy notice (RA 10173): customer details are visible only to authorized users. Data in this demo is saved in this browser only.</p></section></main>`;
+
+const dashV=()=>{const t=D.s.filter(s=>s.d===ld()),L=low(),R=D.v.filter(v=>v.st==='Reserved').sort((a,b)=>a.at<b.at?-1:1);
+return `<div class=stats><div class=hl><span>Sales today</span><b>${P(t.reduce((a,s)=>a+s.t,0))}</b></div><div><span>Transactions today</span><b>${t.length}</b></div><div class="${L.length?'warn':''}"><span>Low-stock items</span><b>${L.length}</b></div><div><span>Reservations waiting</span><b>${R.length}</b></div></div>
+<div class=cols><section><h2>Low-stock alerts</h2>${L.length?`<ul class=list>${L.map(p=>`<li><span>${E(p.n)}</span><span class="chip warn">${av(p)} left, reorder at ${p.r}</span></li>`).join('')}</ul>`:'<p class=mut>Every item is above its reorder level.</p>'}</section>
+<section><h2>Reservations to pick up</h2>${R.length?`<ul class=list>${R.slice(0,6).map(v=>`<li><span>${E(v.n)}</span><span class="chip ${late(v)?'bad':''}">${late(v)?'Overdue: ':''}${lt(v.at)}</span></li>`).join('')}</ul>`:'<p class=mut>No reservations waiting.</p>'}</section></div>`};
+
+const plist=()=>D.p.filter(p=>p.a&&(p.n+p.c).toLowerCase().includes(q.toLowerCase())).map(p=>`<div class=row><span>${E(p.n)}<small>${P(p.pr)} · ${av(p)} available</small></span><button data-a=add data-id=${p.id} ${av(p)<1?'disabled':''}>Add</button></div>`).join('')||'<p class=mut>No product matches your search.</p>';
+const cartv=()=>{const T=tot(),ch=pay.m==='cash'&&pay.t!==''?Number(pay.t)-T:null;
+return `<h2>Current sale</h2>${cart.length?`<div class=list>${cart.map(x=>{const p=pid(x.id);return `<div class=row><span>${E(p.n)}<small>${P(p.pr)} each</small></span><span class=qty><button data-a=dec data-id=${x.id} aria-label="Remove one">−</button><b>${x.q}</b><button data-a=inc data-id=${x.id} aria-label="Add one">+</button></span><span class=amt>${P(x.q*p.pr)}</span></div>`}).join('')}</div>`:'<p class=mut>Add products from the list.</p>'}
+<div class=total><span>Total</span><b>${P(T)}</b></div><fieldset><legend>Payment</legend><label class=inl><input type=radio name=m value=cash data-a=pm ${pay.m==='cash'?'checked':''}> Cash</label><label class=inl><input type=radio name=m value=gcash data-a=pm ${pay.m==='gcash'?'checked':''}> GCash</label></fieldset>
+${pay.m==='cash'?`<label>Cash received<input id=tend inputmode=decimal value="${E(pay.t)}"></label><p class=mut>Change: <b id=chg>${ch===null||isNaN(ch)?'—':ch<0?'not enough':P(ch)}</b></p>`:`<label>GCash reference no. (13 digits)<input id=gref inputmode=numeric maxlength=13 value="${E(pay.r)}"></label>`}
+<button class=pri data-a=paysale ${cart.length?'':'disabled'}>Save sale</button>`};
+const rcpt=()=>{const s=last;return `<h2>Sale saved</h2><div class=receipt><b>MedAid Pharmacy</b><small>Acknowledgment receipt · ${s.id} · ${lt(s.ts)}</small>${s.i.map(x=>`<div><span>${x.q} × ${E(x.n)}</span><span>${P(x.q*x.pr)}</span></div>`).join('')}<div class=sum><span>Total</span><span>${P(s.t)}</span></div><div><span>${s.m==='cash'?'Cash received':'GCash ref '+E(s.r)}</span><span>${P(s.m==='cash'?s.tend:s.t)}</span></div>${s.m==='cash'?`<div><span>Change</span><span>${P(s.tend-s.t)}</span></div>`:''}<small>This is not an official receipt.</small></div><button data-a=prn>Print receipt</button> <button class=pri data-a=newsale>Start new sale</button>`};
+const saleV=()=>`<div class=cols><section><h2>Find a product</h2><input id=q placeholder="Search by name or category" value="${E(q)}" autocomplete=off><div id=plist class=list>${plist()}</div></section><section id=cart>${last?rcpt():cartv()}</section></div>`;
+
+const vc=v=>{const st=late(v)?'Overdue':v.st,T=v.i.reduce((a,x)=>a+x.q*pid(x.id).pr,0);return `<article class=card><div class=row><b>${E(v.n)}</b><span class="chip ${st==='Overdue'?'bad':st==='Picked Up'?'ok':st==='Cancelled'?'':'warn'}">${st}</span></div><small>${E(v.c)} · pick-up ${lt(v.at)} · ${P(T)}</small><ul class=plain>${v.i.map(x=>`<li>${x.q} × ${E(pid(x.id).n)}</li>`).join('')}</ul>${v.st==='Reserved'?`<div class=row><select id=pm${v.id} aria-label="Payment method"><option value=cash>Cash</option><option value=gcash>GCash</option></select><input id=pr${v.id} placeholder="GCash ref no." inputmode=numeric maxlength=13><button class=pri data-a=claim data-id=${v.id}>Pick up and pay</button><button data-a=cancel data-id=${v.id}>Cancel</button></div>`:''}</article>`};
+const resV=()=>`<div class=cols><section><h2>New reservation</h2><form data-f=res><label>Customer name<input name=n required minlength=2 maxlength=100 value="${E(rf.n||'')}"></label><label>Mobile number<input name=c inputmode=numeric placeholder="09XXXXXXXXX" required value="${E(rf.c||'')}"></label><label>Pick-up date and time<input name=at type=datetime-local required value="${E(rf.at||'')}"></label><div class=row><select id=rp aria-label=Product>${opts()}</select><input id=rq type=number min=1 value=1 aria-label=Quantity style="max-width:80px"><button type=button data-a=radd>Add item</button></div>${rd.length?`<ul class=list>${rd.map((x,i)=>`<li><span>${x.q} × ${E(pid(x.id).n)}</span><button type=button class=lnk data-a=rdel data-i=${i}>Remove</button></li>`).join('')}</ul>`:'<p class=mut>Add at least one item.</p>'}<button class=pri>New Reservation</button></form></section><section><h2>Reservations</h2>${D.v.length?[...D.v].reverse().map(vc).join(''):'<p class=mut>No reservations yet.</p>'}</section></div>`;
+
+const invV=()=>`<section><h2>Stock levels</h2><div class=tw><table><thead><tr><th>Product</th><th>Category</th><th class=r>Price</th><th class=r>On hand</th><th class=r>Reserved</th><th class=r>Available</th><th class=r>Reorder at</th><th>Expiry</th><th>Status</th></tr></thead><tbody>${D.p.map(p=>`<tr class="${p.a?'':'off'}"><td>${E(p.n)}</td><td>${E(p.c)}</td><td class=r>${U.r==='owner'?`<input class=num type=number step=0.5 min=0 value=${p.pr} data-a=price data-id=${p.id} aria-label="Price of ${E(p.n)}">`:P(p.pr)}</td><td class=r>${p.q}</td><td class=r>${held(p.id)}</td><td class=r>${av(p)}</td><td class=r>${p.r}</td><td>${p.e?E(p.e):'—'}</td><td>${!p.a?'<span class=chip>Inactive</span>':av(p)<=p.r?'<span class="chip warn">Low stock</span>':'<span class="chip ok">OK</span>'}</td></tr>`).join('')}</tbody></table></div></section>
+<div class=cols3><section><h2>Stock in</h2><form data-f=in><label>Product<select name=p>${opts()}</select></label><label>Quantity received<input name=q type=number min=1 required></label><label>Supplier<input name=s value="Dyna Drugs"></label><button class=pri>Add to stock</button></form></section>
+<section><h2>Stock count</h2><form data-f=cnt><label>Product<select name=p>${opts()}</select></label><label>Counted on the shelf<input name=q type=number min=0 required></label><button class=pri>Adjust stock</button></form></section>
+<section><h2>New product</h2><form data-f=prod><label>Name<input name=n required maxlength=80></label><label>Category<select name=c><option>Medicine</option><option>Formula milk</option><option>Sanitary</option><option>Topical</option></select></label><label>Price (₱)<input name=pr type=number min=0 step=0.5 required></label><label>Starting stock<input name=q type=number min=0 value=0></label><label>Reorder level<input name=r type=number min=0 value=10></label><label>Expiry date (optional)<input name=e type=date></label><button class=pri>Save product</button></form></section></div>`;
+
+const repT=()=>{const s=D.s.filter(x=>x.d===RD),T=s.reduce((a,x)=>a+x.t,0),by=m=>s.filter(x=>x.m===m).reduce((a,x)=>a+x.t,0),L=low();
+return `MedAid Pharmacy - Daily report ${RD}\nTotal sales: ${P(T)} (${s.length} transactions)\nCash: ${P(by('cash'))}\nGCash: ${P(by('gcash'))}\nLow stock: ${L.length?L.map(p=>`${p.n} (${av(p)} left)`).join('; '):'none'}`};
+const repV=()=>{const s=D.s.filter(x=>x.d===RD),T=s.reduce((a,x)=>a+x.t,0),by=m=>s.filter(x=>x.m===m).reduce((a,x)=>a+x.t,0);
+return `<section><div class=row><h2>Daily report</h2><label style="margin:0">Date<input type=date id=rdt value=${RD}></label></div><div class=stats><div><span>Total sales</span><b>${P(T)}</b></div><div><span>Cash</span><b>${P(by('cash'))}</b></div><div><span>GCash</span><b>${P(by('gcash'))}</b></div><div><span>Transactions</span><b>${s.length}</b></div></div>
+<h3>Message for the owner</h3><textarea id=rt readonly rows=6>${E(repT())}</textarea><p><button data-a=copy>Copy report</button> <button data-a=pdf>Save report as PDF</button> <button data-a=xls>Download sales (Excel CSV)</button> <button data-a=invx>Download inventory (Excel CSV)</button></p>
+<h3>Transactions</h3><input id=tsq placeholder="Search by receipt no. or product" aria-label="Search transactions">${s.length?`<div class=tw><table><thead><tr><th>No.</th><th>Time</th><th>Items</th><th>Payment</th><th class=r>Total</th></tr></thead><tbody>${s.map(x=>`<tr data-s="${E((x.id+' '+x.i.map(i=>i.n).join(' ')).toLowerCase())}"><td>${x.id}</td><td>${new Date(x.ts).toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'})}</td><td>${x.i.map(i=>i.q+' × '+E(i.n)).join(', ')}</td><td>${x.m==='cash'?'Cash':'GCash'}</td><td class=r>${P(x.t)}</td></tr>`).join('')}</tbody></table></div>`:'<p class=mut>No sales recorded on this date.</p>'}</section>`};
+
+const VIEWS={dash:dashV,sale:saleV,res:resV,inv:invV,rep:repV},TABS=[['dash','Dashboard'],['sale','New sale'],['res','Reservations'],['inv','Inventory'],['rep','Reports']];
+const draw=()=>{$('#app').innerHTML=U?`<header><strong>MedAid Pharmacy Management</strong><div class=who>${E(U.n)}<button class=lnk data-a=out style="color:inherit">Log out</button></div></header><nav aria-label="Main">${TABS.map(([k,l])=>`<button data-a=go data-k=${k} class="${V===k?'on':''}">${l}</button>`).join('')}</nav><main>${VIEWS[V]()}</main><footer class=small>Data is saved in this browser only. ${U.r==='owner'?`<button class=lnk data-a=bak>Download data backup (JSON)</button> · <button class=lnk data-a=reset>${rst?'Click again to erase all data':'Reset demo data'}</button>`:''}</footer>`:loginV()};
+const keep=()=>{const f=document.querySelector('[data-f=res]');if(f)rf={n:f.elements.n.value,c:f.elements.c.value,at:f.elements.at.value}};
+const A={
+go(t){V=t.dataset.k;rst=false;draw()},out(){U=null;draw()},
+add(t){const p=pid(t.dataset.id),x=cart.find(c=>c.id==p.id);if((x?x.q:0)+1>av(p))return toast('No more stock available for '+p.n+'.',1);x?x.q++:cart.push({id:p.id,q:1});$('#cart').innerHTML=cartv()},
+inc(t){A.add(t)},dec(t){const x=cart.find(c=>c.id==t.dataset.id);if(--x.q<1)cart=cart.filter(c=>c!==x);$('#cart').innerHTML=cartv()},
+pm(t){pay.m=t.value;$('#cart').innerHTML=cartv()},
+paysale(){const T=tot();for(const x of cart){const p=pid(x.id);if(x.q>av(p))return toast(`Only ${av(p)} of ${p.n} available.`,1)}
+if(pay.m==='cash'){if(pay.t===''||isNaN(pay.t)||Number(pay.t)<T)return toast('Cash received is less than the total.',1)}else if(!/^\d{13}$/.test(pay.r))return toast('Enter the 13-digit GCash reference number.',1);
+commit(cart.map(x=>({id:x.id,n:pid(x.id).n,q:x.q,pr:pid(x.id).pr})),pay.m,pay.m==='cash'?Number(pay.t):T,pay.r,T);cart=[];pay={m:'cash',t:'',r:''};draw();toast('Sale saved. Stock updated.')},
+newsale(){last=null;draw()},
+radd(){keep();const n=Number($('#rq').value);if(!(n>=1))return toast('Quantity must be 1 or more.',1);rd.push({id:Number($('#rp').value),q:n});draw()},
+rdel(t){keep();rd.splice(Number(t.dataset.i),1);draw()},
+claim(t){const v=D.v.find(x=>x.id==t.dataset.id),m=$('#pm'+v.id).value,r=$('#pr'+v.id).value;if(m==='gcash'&&!/^\d{13}$/.test(r))return toast('Enter the 13-digit GCash reference number.',1);for(const x of v.i)if(pid(x.id).q<x.q)return toast('Not enough stock on hand to release this reservation.',1);const it=v.i.map(x=>({id:x.id,n:pid(x.id).n,q:x.q,pr:pid(x.id).pr})),T=it.reduce((a,x)=>a+x.q*x.pr,0);v.st='Picked Up';commit(it,m,T,r,T);const id=last.id;last=null;draw();toast('Picked up and paid. Sale '+id+' saved.')},
+cancel(t){D.v.find(x=>x.id==t.dataset.id).st='Cancelled';save();draw();toast('Reservation cancelled. Stock released.')},
+copy(){const a=$('#rt');a.select();(navigator.clipboard?navigator.clipboard.writeText(a.value):Promise.reject()).then(()=>toast('Report copied. Paste it into Messenger.')).catch(()=>toast('Press Ctrl+C to copy the selected text.'))},
+prn(){printArea(receiptHTML(last),true)},
+pdf(){const s=D.s.filter(x=>x.d===RD),T=s.reduce((a,x)=>a+x.t,0),by=m=>s.filter(x=>x.m===m).reduce((a,x)=>a+x.t,0),L=low();
+printArea(`<h1 style="font-size:18px">MedAid Pharmacy: Daily sales report ${RD}</h1><p>Total sales: ${P(T)} · Cash: ${P(by('cash'))} · GCash: ${P(by('gcash'))} · Transactions: ${s.length}</p>${s.length?tbl(['No.','Time','Items','Payment','Total'],s.map(x=>[x.id,new Date(x.ts).toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'}),x.i.map(i=>i.q+' × '+i.n).join(', '),x.m==='cash'?'Cash':'GCash',P(x.t)])):'<p>No sales recorded on this date.</p>'}<h3>Low stock</h3><p>${L.length?L.map(p=>`${E(p.n)} (${av(p)} left)`).join('; '):'None'}</p>`,false)},
+xls(){const s=D.s.filter(x=>x.d===RD),T=s.reduce((a,x)=>a+x.t,0);
+dl(`medaid-sales-${RD}.csv`,csvText([['Sale No.','Date','Time','Items','Payment','Cash received','Change','GCash ref no.','Total (PHP)'],...s.map(x=>[x.id,x.d,new Date(x.ts).toLocaleTimeString('en-PH'),x.i.map(i=>i.q+' x '+i.n).join('; '),x.m==='cash'?'Cash':'GCash',x.m==='cash'?Number(x.tend).toFixed(2):'',x.m==='cash'?(Number(x.tend)-x.t).toFixed(2):'',x.m==='gcash'?x.r:'',x.t.toFixed(2)]),[],['Total sales','','','','','','','',T.toFixed(2)]]),'text/csv;charset=utf-8')},
+invx(){dl(`medaid-inventory-${ld()}.csv`,csvText([['Product','Category','Price','On hand','Reserved','Available','Reorder at','Expiry','Status'],...D.p.map(p=>[p.n,p.c,p.pr,p.q,held(p.id),av(p),p.r,p.e||'',!p.a?'Inactive':av(p)<=p.r?'Low stock':'OK'])]),'text/csv;charset=utf-8')},
+bak(){dl(`medaid-backup-${ld()}.json`,JSON.stringify(D,null,2),'application/json')},
+reset(){if(!rst){rst=true;return draw()}D=seed();save();cart=[];rd=[];last=null;rst=false;draw();toast('Demo data restored.')}};
+const F={
+login(f){const key=f.get('u').trim().toLowerCase(),L=JSON.parse(localStorage.getItem('medaid-lock')||'{}')[key]||{n:0,until:0};
+if(L.until>Date.now()){const m=Math.ceil((L.until-Date.now())/60000);return toast(`Account locked after 5 failed tries. Try again in ${m} min.`,1)}
+const a=ACC[key];if(!a||a.p!==f.get('p')){const all=JSON.parse(localStorage.getItem('medaid-lock')||'{}');const n=(L.n||0)+1;all[key]={n:n>=5?0:n,until:n>=5?Date.now()+5*60*1000:0};localStorage.setItem('medaid-lock',JSON.stringify(all));return toast(n>=5?'Account locked for 5 minutes after 5 failed tries.':'Wrong username or password.',1)}
+const all=JSON.parse(localStorage.getItem('medaid-lock')||'{}');delete all[key];localStorage.setItem('medaid-lock',JSON.stringify(all));U=a;V='dash';draw();resetIdle()},
+res(f){const c=f.get('c').trim(),at=f.get('at');if(!/^09\d{9}$/.test(c))return toast('Enter a valid mobile number (09XXXXXXXXX).',1);if(!rd.length)return toast('Add at least one item.',1);if(new Date(at)<new Date())return toast('Choose a pick-up time that is still ahead.',1);const need={};rd.forEach(x=>need[x.id]=(need[x.id]||0)+x.q);for(const id in need){const p=pid(id);if(need[id]>av(p))return toast(`Only ${av(p)} of ${p.n} available to reserve.`,1)}D.v.push({id:D.n++,n:f.get('n').trim(),c,at,st:'Reserved',i:rd});rd=[];rf={};save();draw();toast('Reservation saved. Stock is on hold.')},
+in(f){const p=pid(f.get('p')),n=Number(f.get('q'));p.q+=n;D.m.push({ts:new Date().toISOString(),id:p.id,ty:'in',q:n,ref:f.get('s'),by:U.n});save();draw();toast(`Added ${n} to ${p.n}. On hand: ${p.q}.`)},
+cnt(f){const p=pid(f.get('p')),n=Number(f.get('q')),d=n-p.q;p.q=n;D.m.push({ts:new Date().toISOString(),id:p.id,ty:'adjust',q:d,by:U.n});save();draw();toast(d?`${p.n} adjusted by ${d>0?'+':''}${d}.`:`${p.n} matches the system count.`)},
+prod(f){D.p.push({id:Math.max(...D.p.map(p=>p.id))+1,n:f.get('n').trim(),c:f.get('c'),pr:Number(f.get('pr')),q:Number(f.get('q')),r:Number(f.get('r')),e:f.get('e')||null,a:1});save();draw();toast('Product saved.')}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f;if(f&&F[f])F[f](new FormData(e.target))});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a==='price'){const v=Number(t.value);if(v>=0){pid(t.dataset.id).pr=v;save();toast('Price updated.')}}if(t.id==='rdt'){RD=t.value||ld();draw()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;$('#plist').innerHTML=plist()}if(t.id==='tend'){pay.t=t.value;const T=tot(),v=Number(t.value);$('#chg').textContent=t.value===''||isNaN(v)?'—':v<T?'not enough':P(v-T)}if(t.id==='gref')pay.r=t.value;if(t.id==='tsq'){const v=t.value.toLowerCase();document.querySelectorAll('tr[data-s]').forEach(r=>r.style.display=r.dataset.s.includes(v)?'':'none')}});
+['click','input','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(U)resetIdle()}));
+draw();
+</script></body></html>
